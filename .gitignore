@@ -1,0 +1,20 @@
+node_modules
+# Keep environment variables out of version control
+.env
+.env*.local
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Prisma
+/lib/generated/prisma
+*.db
+*.sqlite
+*.sqlite-journal
+
+# Misc
+.DS_Store
+*.log

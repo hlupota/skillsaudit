@@ -1,0 +1,68 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  role      String   @default("USER") // ADMIN, MANAGER, USER
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Employee {
+  id        String   @id @default(cuid())
+  firstName String
+  lastName  String
+  gender    String?
+  dateOfBirth String?
+  age       Int?
+  educationLevel String?
+  qualificationYear String?
+  areaOfSpecialisation String?
+  ageRange  String?
+  email     String?  @unique
+  phone     String?
+  
+  // Demographics
+  province  String
+  district  String
+  
+  // Organization
+  cluster   String
+  department String
+  position   String
+  grade      String? // Officer, Director, Permanent Secretary, etc.
+  experienceYears String?
+  
+  // Responses - storing all questionnaire responses as a JSON object
+  // This includes Soft Skills, Digital Skills, Technical Skills, and Executive Skills
+  responses Json?
+  
+  // Legacy fields (optional, can be removed if not needed or kept for structured queries)
+  // Section 2: Soft Skills (Ratings 1-5)
+  soft_communication Int?
+  soft_problemSolving Int?
+  soft_adaptability Int?
+  soft_timeManagement Int?
+  soft_networking Int?
+
+  // Section 3: Digital Skills (Ratings 1-5)
+  digital_communication Int?
+  digital_dataManagement Int?
+  digital_agriTech Int?
+  digital_cybersecurity Int?
+  digital_innovation Int?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
